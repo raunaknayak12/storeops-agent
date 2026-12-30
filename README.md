@@ -19,11 +19,11 @@ uv run python -m agent.cli --simulate --dry-run
 
 Remove `--dry-run` for interactive approval. **Simulation replaces the model only. Approved changes affect the running mock store.** Enter y or yes to approve one change. Return declines. Restart the store to restore seed data.
 
-For live recommendations, set `OPENAI_API_KEY` in the shell and optionally `STORE_MODEL` (default `gpt-4.1-mini`). The example environment file lists variables. The CLI does not load it automatically. Run `uv run python -m agent.cli`. Missing credentials, provider failures and unsupported recommendations leave the report available and disable writes. Live mode sends compact store evidence to OpenAI, including during a dry run.
+For live recommendations, set `OPENAI_API_KEY` in the shell and optionally `STORE_MODEL` (default `gpt-4.1-mini`). The example environment file lists variables. The CLI does not load it automatically. Start with `uv run python -m agent.cli --dry-run`. Check the [live verification steps](docs/WALKTHROUGH.md#live-provider-check) before running interactively. Missing credentials, provider failures and unsupported recommendations leave the report available and disable writes. Live mode sends compact store evidence to OpenAI, including during a dry run.
 
 Use `--help` for the store URL, trace directory, date windows and inventory thresholds. The default store is http://127.0.0.1:8100. Run all tests with `uv run python -m pytest`. No separate server or key is needed for tests.
 
-## Example from a local run
+## Example from a simulated-model run
 
 The simulated advisor recommended a price restoration, listing review and replenishment. The manager answered **yes, no, yes**. Selected output follows.
 

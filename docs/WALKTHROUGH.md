@@ -1,5 +1,7 @@
 # Review a run
 
+## Deterministic demonstration
+
 Start a fresh store and run `uv run python -m agent.cli --simulate`. Answer **y**, **n**, **y**. The [recorded trace](example.json) comes from this sequence on an isolated local server with default faults. The model was simulated. Requests went through the actual starter API.
 
 1. Find `analysis`. November 1–19 averaged $16,225.37 daily. November 21–30 averaged $13,173.40. Views fell 1.52% and conversion declined by 1.06 percentage points. Gains of $822.31 per day partially offset the losses.
@@ -9,3 +11,16 @@ Start a fresh store and run `uv run python -m agent.cli --simulate`. Answer **y*
 5. Check the summary for two verified changes and one decline. Independent reads confirmed the price, hidden listing and order quantity.
 
 For permanent failure, run `uv run python -m pytest tests/e2e -k "test_price and True" -v`. This launches a disposable server. Both price writes silently fail. The CLI exits with code 1, the store still shows $139 and the trace reports zero verified actions. The test passes when it observes that failure.
+
+## Live provider check
+
+Start a fresh store in one terminal with `uv run store-api`. In another terminal, securely supply `OPENAI_API_KEY` to the agent process and run the following command without `--simulate`.
+
+```sh
+uv run python -m agent.cli --dry-run
+```
+
+1. Check the local trace for `simulation=false`, `dry_run=true`, an OpenAI model event, positive usage and validated proposals in policy events. An `analysis_only` event means the live check did not pass, even with exit code zero. A model event alone records intent.
+2. Compare each action, SKU, amount and evidence ID to `evidence.facts.choices`. Priority and order may differ. Subtract model-event milliseconds from usage-event milliseconds for elapsed SDK time including client setup. This is a client-side measurement.
+3. Confirm every store request was a GET. Compare products, change history and orders with snapshots taken before the run. Keep raw traces local.
+4. Only after these checks, run `uv run python -m agent.cli` and review the new proposals individually. Use yes only for an approved action. Read the affected product and orders independently, respecting Retry-After on 429 responses. An open order does not change physical stock.
