@@ -71,7 +71,7 @@ def journey(server, tmp_path):
             check=False,
             text=True,
             timeout=45,
-            env={**os.environ, "OPENAI_API_KEY": "", "PYTHONUTF8": "1"},
+            env={**os.environ, "OPENAI_API_KEY": "", "GEMINI_API_KEY": "", "PYTHONUTF8": "1"},
         )
         assert result.returncode == (1 if failure else 0), result.stderr + result.stdout
         server.post("/admin/faults", json={"rate_limit_every": 0}).raise_for_status()

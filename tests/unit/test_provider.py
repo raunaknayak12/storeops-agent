@@ -22,10 +22,19 @@ def test_simulated_sdk(store, monkeypatch, mode, tmp_path):
     from openai.resources.chat.completions import Completions
 
     report = analyze(*store.load())
-    monkeypatch.setenv("OPENAI_API_KEY", "sentinel-test-key")
+    monkeypatch.setenv("GEMINI_API_KEY", "sentinel-test-key")
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("STORE_MODEL", raising=False)
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://example.invalid/")
     calls = []
 
     def create(self, **kwargs):
+        assert (
+            str(self._client.base_url) == "https://generativelanguage.googleapis.com/v1beta/openai/"
+        )
+        assert self._client.api_key == "sentinel-test-key"
+        assert kwargs["model"] == "gemini-3.5-flash-lite"
+        assert kwargs["response_format"] == {"type": "json_object"}
         calls.append(kwargs)
         if mode == "timeout":
             raise APITimeoutError(request=httpx.Request("POST", "https://example.invalid"))
@@ -46,4 +55,13 @@ def test_simulated_sdk(store, monkeypatch, mode, tmp_path):
         with pytest.raises(ValueError):
             recommend(report, store.trace)
     assert len(calls) == 1
+    assert [e["provider"] for e in store.trace.events if e["event"] == "model"] == ["Gemini"]
     assert "sentinel-test-key" not in store.trace.save(tmp_path).read_text()
+
+
+def test_no_openai_fallback(store, monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setenv("OPENAI_API_KEY", "unused-test-value")
+    monkeypatch.setattr("openai.OpenAI", lambda **kwargs: pytest.fail("unexpected provider call"))
+    with pytest.raises(ValueError, match="no provider key"):
+        recommend(analyze(*store.load()), store.trace)

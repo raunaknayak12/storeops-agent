@@ -87,14 +87,20 @@ def recommend(report, trace, simulate=False):
     if simulate:
         trace.log("model", provider="simulated")
         return validate(Plan(actions=allowed).model_dump_json(), allowed)
-    if not os.getenv("OPENAI_API_KEY"):
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key:
         raise ValueError("no provider key")
     from openai import OpenAI, OpenAIError
 
-    model = os.getenv("STORE_MODEL", "gpt-4.1-mini")
-    trace.log("model", provider="OpenAI", model=model)
+    model = os.getenv("STORE_MODEL", "gemini-3.5-flash-lite")
+    trace.log("model", provider="Gemini", model=model)
     try:
-        with OpenAI(timeout=25, max_retries=0) as client:
+        with OpenAI(
+            api_key=key,
+            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+            timeout=25,
+            max_retries=0,
+        ) as client:
             response = client.chat.completions.create(
                 model=model,
                 response_format={"type": "json_object"},
