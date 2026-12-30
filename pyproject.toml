@@ -62,4 +62,3 @@ known-first-party = ["store_api", "agent"]
 
 [tool.ruff.lint.pylint]
 max-args = 7
-

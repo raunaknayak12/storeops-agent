@@ -28,4 +28,3 @@ The manager sees values, tradeoffs and policy results before consent. The trace 
 | Lost write response | Reconcile by reading. For a lost order ID, match the unique run reference in the order reason. Unclear results remain unknown. |
 
 A final read cannot make check-and-write atomic. A production API should support conditional updates, order idempotency keys and durable reconciliation across runs. Trace files omit headers, provider replies, store notes and raw metric rows. The example additionally replaces the full catalog with its size.
-

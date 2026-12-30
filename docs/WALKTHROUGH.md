@@ -9,4 +9,3 @@ Start a fresh store and run `uv run python -m agent.cli --simulate`. Answer **y*
 5. Check the summary for two verified changes and one decline. Independent reads confirmed the price, hidden listing and order quantity.
 
 For permanent failure, run `uv run python -m pytest tests/e2e -k "test_price and True" -v`. This launches a disposable server. Both price writes silently fail. The CLI exits with code 1, the store still shows $139 and the trace reports zero verified actions. The test passes when it observes that failure.
-
