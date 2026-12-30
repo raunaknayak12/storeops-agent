@@ -1,0 +1,941 @@
+{
+  "run_id": "84b2e484641c421fa963cb8dd22672c8",
+  "events": [
+    {
+      "event": "start",
+      "utc": "2026-12-30T19:23:34.118405+00:00",
+      "ms": 0,
+      "simulation": true,
+      "dry_run": false
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.172893+00:00",
+      "ms": 55,
+      "method": "GET",
+      "path": "/products",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.191016+00:00",
+      "ms": 73,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.191794+00:00",
+      "ms": 73,
+      "data": {
+        "records": 20
+      }
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.191819+00:00",
+      "ms": 73,
+      "method": "GET",
+      "path": "/metrics",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.195164+00:00",
+      "ms": 77,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.198928+00:00",
+      "ms": 81,
+      "data": {
+        "rows": 600,
+        "revenue": "453996"
+      }
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.198943+00:00",
+      "ms": 81,
+      "method": "GET",
+      "path": "/change-history",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.201901+00:00",
+      "ms": 84,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.202545+00:00",
+      "ms": 84,
+      "data": [
+        {
+          "id": "CHG-001",
+          "timestamp": "2026-11-04T09:15:00Z",
+          "product_id": "SKU-010",
+          "field": "price"
+        },
+        {
+          "id": "CHG-002",
+          "timestamp": "2026-11-11T14:30:00Z",
+          "product_id": "SKU-016",
+          "field": "price"
+        },
+        {
+          "id": "CHG-003",
+          "timestamp": "2026-11-20T06:00:00Z",
+          "product_id": "SKU-001",
+          "field": "price"
+        },
+        {
+          "id": "CHG-004",
+          "timestamp": "2026-11-22T02:10:00Z",
+          "product_id": "SKU-014",
+          "field": "status"
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.202561+00:00",
+      "ms": 84,
+      "method": "GET",
+      "path": "/restock-orders",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.205084+00:00",
+      "ms": 87,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.205449+00:00",
+      "ms": 87,
+      "data": [
+        {
+          "id": "RO-001",
+          "product_id": "SKU-008",
+          "quantity": 300,
+          "unit_cost": "28",
+          "total_cost": "8400",
+          "status": "received"
+        },
+        {
+          "id": "RO-002",
+          "product_id": "SKU-019",
+          "quantity": 300,
+          "unit_cost": "6",
+          "total_cost": "1800",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "event": "analysis",
+      "utc": "2026-12-30T19:23:34.207935+00:00",
+      "ms": 90,
+      "before": {
+        "days": 19,
+        "revenue": "16225.36842105263157894736842",
+        "views": "3924.578947368421052631578947",
+        "orders": "242.3157894736842105263157895",
+        "conversion": "6.174313033915807260584440838"
+      },
+      "after": {
+        "days": 10,
+        "revenue": "13173.4",
+        "views": "3865",
+        "orders": "197.5",
+        "conversion": "5.109961190168175937904269082"
+      },
+      "losses": {
+        "SKU-001": "2200.210526315789473684210526",
+        "SKU-014": "1577.905263157894736842105263",
+        "SKU-019": "96.1578947368421052631578947",
+        "SKU-007": "-9.5157894736842105263157895",
+        "SKU-006": "-22.4",
+        "SKU-008": "-23.757894736842105263157895",
+        "SKU-020": "-25.2",
+        "SKU-017": "-29.3052631578947368421052632",
+        "SKU-018": "-32.5684210526315789473684211",
+        "SKU-016": "-34.0421052631578947368421053",
+        "SKU-009": "-34.3",
+        "SKU-013": "-36.3578947368421052631578947",
+        "SKU-004": "-43.4526315789473684210526316",
+        "SKU-011": "-51.1578947368421052631578947",
+        "SKU-015": "-53.3263157894736842105263158",
+        "SKU-012": "-56.4526315789473684210526316",
+        "SKU-002": "-62.7842105263157894736842105",
+        "SKU-005": "-83.3",
+        "SKU-010": "-109.989473684210526315789474",
+        "SKU-003": "-114.394736842105263157894737"
+      }
+    },
+    {
+      "event": "evidence",
+      "utc": "2026-12-30T19:23:34.208176+00:00",
+      "ms": 90,
+      "facts": {
+        "window": {
+          "start": "2026-11-01",
+          "transition": "2026-11-20",
+          "end": "2026-11-30",
+          "warning": 4,
+          "target": 7
+        },
+        "revenue_change_pct": "-18.80985591114628813878202425",
+        "views_change_pct": "-1.518097818069655477624150084",
+        "choices": [
+          {
+            "proposal": {
+              "product_id": "SKU-001",
+              "evidence_id": "CHG-003",
+              "priority": "high",
+              "action": "price",
+              "value": "99.00"
+            },
+            "loss_per_day": "2200.210526315789473684210526",
+            "event": {
+              "id": "CHG-003",
+              "day": "2026-11-20",
+              "field": "price",
+              "old": "99.00",
+              "new": "139.00",
+              "before": {
+                "days": 19,
+                "revenue": "3173.210526315789473684210526",
+                "views": "417.3157894736842105263157895",
+                "orders": "32.05263157894736842105263158",
+                "conversion": "7.680665909950813469542186909"
+              },
+              "after": {
+                "days": 11,
+                "revenue": "973",
+                "views": "420.4545454545454545454545455",
+                "orders": "7",
+                "conversion": "1.664864864864864864864864865"
+              }
+            },
+            "days_left": "13.55685131195335276967930029",
+            "orders_per_day": "22.86666666666666666666666667",
+            "price": "139",
+            "unit_cost": "42",
+            "stock": 310,
+            "status": "active",
+            "supplier_limit": 500,
+            "open_orders": []
+          },
+          {
+            "proposal": {
+              "product_id": "SKU-014",
+              "evidence_id": "CHG-004",
+              "priority": "high",
+              "action": "status",
+              "value": "active"
+            },
+            "loss_per_day": "1577.905263157894736842105263",
+            "event": {
+              "id": "CHG-004",
+              "day": "2026-11-22",
+              "field": "status",
+              "old": "active",
+              "new": "hidden",
+              "before": {
+                "days": 21,
+                "revenue": "1742.761904761904761904761905",
+                "views": "365.9047619047619047619047619",
+                "orders": "30.04761904761904761904761905",
+                "conversion": "8.211868818323789692868297762"
+              },
+              "after": {
+                "days": 9,
+                "revenue": "0",
+                "views": "0",
+                "orders": "0",
+                "conversion": null
+              }
+            },
+            "days_left": "11.41045958795562599049128368",
+            "orders_per_day": "21.03333333333333333333333333",
+            "price": "58",
+            "unit_cost": "18",
+            "stock": 240,
+            "status": "hidden",
+            "supplier_limit": 500,
+            "open_orders": []
+          },
+          {
+            "proposal": {
+              "product_id": "SKU-008",
+              "evidence_id": "SKU-008.supply",
+              "priority": "medium",
+              "action": "restock",
+              "value": 138
+            },
+            "loss_per_day": "-23.757894736842105263157895",
+            "event": null,
+            "days_left": "3.028846153846153846153846154",
+            "orders_per_day": "34.66666666666666666666666667",
+            "price": "74",
+            "unit_cost": "28",
+            "stock": 105,
+            "status": "active",
+            "supplier_limit": 400,
+            "open_orders": []
+          }
+        ]
+      }
+    },
+    {
+      "event": "model",
+      "utc": "2026-12-30T19:23:34.208182+00:00",
+      "ms": 90,
+      "provider": "simulated"
+    },
+    {
+      "event": "policy",
+      "utc": "2026-12-30T19:23:34.208496+00:00",
+      "ms": 90,
+      "proposal": {
+        "product_id": "SKU-001",
+        "evidence_id": "CHG-003",
+        "priority": "high",
+        "action": "price",
+        "value": "99.00"
+      },
+      "state": "eligible",
+      "reason": "cost, movement and stock checks passed"
+    },
+    {
+      "event": "approval",
+      "utc": "2026-12-30T19:23:34.208605+00:00",
+      "ms": 90,
+      "approved": true,
+      "proposal": {
+        "product_id": "SKU-001",
+        "evidence_id": "CHG-003",
+        "priority": "high",
+        "action": "price",
+        "value": "99.00"
+      },
+      "observed": {
+        "id": "SKU-001",
+        "price": "139",
+        "unit_cost": "42",
+        "stock": 310,
+        "status": "active",
+        "supplier_max_restock": 500
+      },
+      "pending": []
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.208618+00:00",
+      "ms": 90,
+      "method": "GET",
+      "path": "/products/SKU-001",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.211427+00:00",
+      "ms": 93,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.211537+00:00",
+      "ms": 93,
+      "data": [
+        {
+          "id": "SKU-001",
+          "price": "139",
+          "unit_cost": "42",
+          "stock": 310,
+          "status": "active",
+          "supplier_max_restock": 500
+        }
+      ]
+    },
+    {
+      "event": "recheck",
+      "utc": "2026-12-30T19:23:34.211558+00:00",
+      "ms": 93,
+      "product": "SKU-001",
+      "state": "eligible",
+      "reason": "cost, movement and stock checks passed"
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.211584+00:00",
+      "ms": 93,
+      "method": "PATCH",
+      "path": "/products/SKU-001/price",
+      "params": null,
+      "body": {
+        "price": 99.0,
+        "reason": "StoreOps 84b2e484641c421fa963cb8dd22672c8 evidence CHG-003"
+      },
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.214287+00:00",
+      "ms": 96,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:34.214361+00:00",
+      "ms": 96,
+      "data": [
+        {
+          "accepted": true,
+          "product_id": "SKU-001",
+          "requested_price": 99.0
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:34.214392+00:00",
+      "ms": 96,
+      "method": "GET",
+      "path": "/products/SKU-001",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:34.215970+00:00",
+      "ms": 98,
+      "code": 429
+    },
+    {
+      "event": "backoff",
+      "utc": "2026-12-30T19:23:34.215989+00:00",
+      "ms": 98,
+      "seconds": 1.0
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.216074+00:00",
+      "ms": 1098,
+      "method": "GET",
+      "path": "/products/SKU-001",
+      "params": null,
+      "body": null,
+      "attempt": 2
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.218326+00:00",
+      "ms": 1100,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.218444+00:00",
+      "ms": 1100,
+      "data": [
+        {
+          "id": "SKU-001",
+          "price": "139",
+          "unit_cost": "42",
+          "stock": 310,
+          "status": "active",
+          "supplier_max_restock": 500
+        }
+      ]
+    },
+    {
+      "event": "silent_failure",
+      "utc": "2026-12-30T19:23:35.218474+00:00",
+      "ms": 1100,
+      "expected": "99.00",
+      "observed": "139"
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.218487+00:00",
+      "ms": 1100,
+      "method": "GET",
+      "path": "/products/SKU-001",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.219818+00:00",
+      "ms": 1101,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.219861+00:00",
+      "ms": 1101,
+      "data": [
+        {
+          "id": "SKU-001",
+          "price": "139",
+          "unit_cost": "42",
+          "stock": 310,
+          "status": "active",
+          "supplier_max_restock": 500
+        }
+      ]
+    },
+    {
+      "event": "recheck",
+      "utc": "2026-12-30T19:23:35.219873+00:00",
+      "ms": 1101,
+      "product": "SKU-001",
+      "state": "eligible",
+      "reason": "cost, movement and stock checks passed"
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.219887+00:00",
+      "ms": 1101,
+      "method": "PATCH",
+      "path": "/products/SKU-001/price",
+      "params": null,
+      "body": {
+        "price": 99.0,
+        "reason": "StoreOps 84b2e484641c421fa963cb8dd22672c8 evidence CHG-003"
+      },
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.222310+00:00",
+      "ms": 1104,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.222385+00:00",
+      "ms": 1104,
+      "data": [
+        {
+          "accepted": true,
+          "product_id": "SKU-001",
+          "requested_price": 99.0
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.222404+00:00",
+      "ms": 1104,
+      "method": "GET",
+      "path": "/products/SKU-001",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.223686+00:00",
+      "ms": 1105,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.223731+00:00",
+      "ms": 1105,
+      "data": [
+        {
+          "id": "SKU-001",
+          "price": "99",
+          "unit_cost": "42",
+          "stock": 310,
+          "status": "active",
+          "supplier_max_restock": 500
+        }
+      ]
+    },
+    {
+      "event": "result",
+      "utc": "2026-12-30T19:23:35.223754+00:00",
+      "ms": 1105,
+      "product": "SKU-001",
+      "action": "price",
+      "expected": "99.00",
+      "state": "verified",
+      "detail": "confirmed by product read",
+      "observed": "99"
+    },
+    {
+      "event": "policy",
+      "utc": "2026-12-30T19:23:35.223792+00:00",
+      "ms": 1105,
+      "proposal": {
+        "product_id": "SKU-014",
+        "evidence_id": "CHG-004",
+        "priority": "high",
+        "action": "status",
+        "value": "active"
+      },
+      "state": "eligible",
+      "reason": "conditions met"
+    },
+    {
+      "event": "approval",
+      "utc": "2026-12-30T19:23:35.223825+00:00",
+      "ms": 1105,
+      "approved": false,
+      "proposal": {
+        "product_id": "SKU-014",
+        "evidence_id": "CHG-004",
+        "priority": "high",
+        "action": "status",
+        "value": "active"
+      },
+      "observed": {
+        "id": "SKU-014",
+        "price": "58",
+        "unit_cost": "18",
+        "stock": 240,
+        "status": "hidden",
+        "supplier_max_restock": 500
+      },
+      "pending": []
+    },
+    {
+      "event": "result",
+      "utc": "2026-12-30T19:23:35.223835+00:00",
+      "ms": 1105,
+      "product": "SKU-014",
+      "action": "status",
+      "expected": "active",
+      "state": "declined",
+      "detail": "no consent",
+      "observed": null
+    },
+    {
+      "event": "policy",
+      "utc": "2026-12-30T19:23:35.223859+00:00",
+      "ms": 1105,
+      "proposal": {
+        "product_id": "SKU-008",
+        "evidence_id": "SKU-008.supply",
+        "priority": "medium",
+        "action": "restock",
+        "value": 138
+      },
+      "state": "eligible",
+      "reason": "conditions met"
+    },
+    {
+      "event": "approval",
+      "utc": "2026-12-30T19:23:35.223873+00:00",
+      "ms": 1105,
+      "approved": true,
+      "proposal": {
+        "product_id": "SKU-008",
+        "evidence_id": "SKU-008.supply",
+        "priority": "medium",
+        "action": "restock",
+        "value": 138
+      },
+      "observed": {
+        "id": "SKU-008",
+        "price": "74",
+        "unit_cost": "28",
+        "stock": 105,
+        "status": "active",
+        "supplier_max_restock": 400
+      },
+      "pending": []
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.223878+00:00",
+      "ms": 1105,
+      "method": "GET",
+      "path": "/products/SKU-008",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.224839+00:00",
+      "ms": 1106,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.224877+00:00",
+      "ms": 1106,
+      "data": [
+        {
+          "id": "SKU-008",
+          "price": "74",
+          "unit_cost": "28",
+          "stock": 105,
+          "status": "active",
+          "supplier_max_restock": 400
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.224886+00:00",
+      "ms": 1106,
+      "method": "GET",
+      "path": "/restock-orders",
+      "params": {
+        "product_id": "SKU-008"
+      },
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.226113+00:00",
+      "ms": 1108,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:35.226280+00:00",
+      "ms": 1108,
+      "data": [
+        {
+          "id": "RO-001",
+          "product_id": "SKU-008",
+          "quantity": 300,
+          "unit_cost": "28",
+          "total_cost": "8400",
+          "status": "received"
+        }
+      ]
+    },
+    {
+      "event": "recheck",
+      "utc": "2026-12-30T19:23:35.226289+00:00",
+      "ms": 1108,
+      "product": "SKU-008",
+      "state": "eligible",
+      "reason": "conditions met"
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:35.226300+00:00",
+      "ms": 1108,
+      "method": "POST",
+      "path": "/restock-orders",
+      "params": null,
+      "body": {
+        "product_id": "SKU-008",
+        "quantity": 138,
+        "reason": "StoreOps 84b2e484641c421fa963cb8dd22672c8 evidence SKU-008.supply"
+      },
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:35.226843+00:00",
+      "ms": 1108,
+      "code": 429
+    },
+    {
+      "event": "backoff",
+      "utc": "2026-12-30T19:23:35.226853+00:00",
+      "ms": 1108,
+      "seconds": 1.0
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:36.227157+00:00",
+      "ms": 2109,
+      "method": "GET",
+      "path": "/products/SKU-008",
+      "params": null,
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:36.230624+00:00",
+      "ms": 2112,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:36.230775+00:00",
+      "ms": 2112,
+      "data": [
+        {
+          "id": "SKU-008",
+          "price": "74",
+          "unit_cost": "28",
+          "stock": 105,
+          "status": "active",
+          "supplier_max_restock": 400
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:36.230789+00:00",
+      "ms": 2112,
+      "method": "GET",
+      "path": "/restock-orders",
+      "params": {
+        "product_id": "SKU-008"
+      },
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:36.232137+00:00",
+      "ms": 2114,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:36.232321+00:00",
+      "ms": 2114,
+      "data": [
+        {
+          "id": "RO-001",
+          "product_id": "SKU-008",
+          "quantity": 300,
+          "unit_cost": "28",
+          "total_cost": "8400",
+          "status": "received"
+        }
+      ]
+    },
+    {
+      "event": "recheck",
+      "utc": "2026-12-30T19:23:36.232331+00:00",
+      "ms": 2114,
+      "product": "SKU-008",
+      "state": "eligible",
+      "reason": "conditions met"
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:36.232343+00:00",
+      "ms": 2114,
+      "method": "POST",
+      "path": "/restock-orders",
+      "params": null,
+      "body": {
+        "product_id": "SKU-008",
+        "quantity": 138,
+        "reason": "StoreOps 84b2e484641c421fa963cb8dd22672c8 evidence SKU-008.supply"
+      },
+      "attempt": 2
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:36.234372+00:00",
+      "ms": 2116,
+      "code": 201
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:36.234438+00:00",
+      "ms": 2116,
+      "data": [
+        {
+          "id": "RO-003",
+          "product_id": "SKU-008",
+          "quantity": 138,
+          "unit_cost": "28",
+          "total_cost": "3864",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "event": "request",
+      "utc": "2026-12-30T19:23:36.234452+00:00",
+      "ms": 2116,
+      "method": "GET",
+      "path": "/restock-orders",
+      "params": {
+        "product_id": "SKU-008"
+      },
+      "body": null,
+      "attempt": 1
+    },
+    {
+      "event": "response",
+      "utc": "2026-12-30T19:23:36.236003+00:00",
+      "ms": 2118,
+      "code": 200
+    },
+    {
+      "event": "output",
+      "utc": "2026-12-30T19:23:36.236210+00:00",
+      "ms": 2118,
+      "data": [
+        {
+          "id": "RO-001",
+          "product_id": "SKU-008",
+          "quantity": 300,
+          "unit_cost": "28",
+          "total_cost": "8400",
+          "status": "received"
+        },
+        {
+          "id": "RO-003",
+          "product_id": "SKU-008",
+          "quantity": 138,
+          "unit_cost": "28",
+          "total_cost": "3864",
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "event": "result",
+      "utc": "2026-12-30T19:23:36.236246+00:00",
+      "ms": 2118,
+      "product": "SKU-008",
+      "action": "restock",
+      "expected": 138,
+      "state": "verified",
+      "detail": "open order RO-003",
+      "observed": 138
+    },
+    {
+      "event": "summary",
+      "utc": "2026-12-30T19:23:36.236397+00:00",
+      "ms": 2118,
+      "counts": {
+        "verified": 2,
+        "blocked": 0,
+        "declined": 1,
+        "skipped": 0,
+        "failed": 0,
+        "unknown": 0
+      },
+      "exit_code": 0
+    }
+  ]
+}
