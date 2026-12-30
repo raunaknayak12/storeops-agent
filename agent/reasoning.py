@@ -12,10 +12,24 @@ def candidates(report: Report) -> list[Action]:
         p, e = item.product, item.event
         if e and item.loss > 0 and e.after.orders < e.before.orders:
             if e.field == "price" and e.old < e.new == p.price:
-                result.append(Price(product_id=p.id, action="price", value=e.old, evidence_id=e.id))
+                result.append(
+                    Price(
+                        product_id=p.id,
+                        action="price",
+                        value=e.old,
+                        priority="high",
+                        evidence_id=e.id,
+                    )
+                )
             if e.field == "status" and e.old == "active" and e.new == p.status == "hidden":
                 result.append(
-                    Status(product_id=p.id, action="status", value="active", evidence_id=e.id)
+                    Status(
+                        product_id=p.id,
+                        action="status",
+                        value="active",
+                        priority="high",
+                        evidence_id=e.id,
+                    )
                 )
     result.extend(
         Restock(

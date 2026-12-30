@@ -9,7 +9,7 @@ class Proposal(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
     product_id: Key
     evidence_id: str
-    priority: Literal["high", "medium", "low"] = "high"
+    priority: Literal["high", "medium", "low"]
 
 
 class Price(Proposal):

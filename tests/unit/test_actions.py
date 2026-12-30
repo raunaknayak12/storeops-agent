@@ -30,7 +30,11 @@ def test_price_policy(store, price, stock, cost, expected):
     p = store.product("SKU-001")
     p.price, p.stock, p.unit_cost = 100, stock, cost
     assert (
-        policy(Price(action="price", product_id=p.id, value=price, evidence_id="E"), p, [])[0]
+        policy(
+            Price(action="price", product_id=p.id, value=price, priority="high", evidence_id="E"),
+            p,
+            [],
+        )[0]
         == expected
     )
 
