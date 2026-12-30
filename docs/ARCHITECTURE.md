@@ -14,6 +14,8 @@ Stock uses all days including the transition. One order consumes one unit. Below
 
 ## Authority and fault handling
 
+The OpenAI SDK targets the fixed Gemini compatibility URL with an explicit Gemini credential. The default model is `gemini-3.5-flash-lite`. There is no OpenAI provider fallback. Project tier and available quota are external to the application.
+
 The model receives a small list of evidence-backed choices. It can prioritize or omit actions. Pydantic checks operation, value, priority and evidence. Each product can appear once. The CLI uses measured evidence and fixed explanations to avoid repeating unsupported model claims.
 
 The manager sees values, tradeoffs and policy results before consent. The trace binds the decision to the run, product snapshot and exact proposal. Fresh product and relevant order reads guard each write, including retries after rate limits. A changed snapshot withdraws consent. Rerun for fresh proposals.

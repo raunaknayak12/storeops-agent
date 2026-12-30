@@ -14,13 +14,15 @@ For permanent failure, run `uv run python -m pytest tests/e2e -k "test_price and
 
 ## Live provider check
 
-Start a fresh store in one terminal with `uv run store-api`. In another terminal, securely supply `OPENAI_API_KEY` to the agent process and run the following command without `--simulate`.
+Compare the [two verified Gemini runs](gemini-runs.json) with the simulated example above. Live ranking may change. Match each prompt by product and exact value before approving.
+
+Start a fresh store in one terminal with `uv run store-api`. Confirm the selected project still shows Free tier in AI Studio. In another terminal, use the [PowerShell example](../README.md#live-gemini-recommendations) to supply `GEMINI_API_KEY` to the agent process and run the following command without `--simulate`.
 
 ```sh
 uv run python -m agent.cli --dry-run
 ```
 
-1. Check the local trace for `simulation=false`, `dry_run=true`, an OpenAI model event, positive usage and validated proposals in policy events. An `analysis_only` event means the live check did not pass, even with exit code zero. A model event alone records intent.
+1. Check the local trace for `simulation=false`, `dry_run=true`, a Gemini model event for `gemini-3.5-flash-lite`, positive usage and validated proposals in policy events. An `analysis_only` event means the live check did not pass, even with exit code zero. A model event alone records intent.
 2. Compare each action, SKU, amount and evidence ID to `evidence.facts.choices`. Priority and order may differ. Subtract model-event milliseconds from usage-event milliseconds for elapsed SDK time including client setup. This is a client-side measurement.
 3. Confirm every store request was a GET. Compare products, change history and orders with snapshots taken before the run. Keep raw traces local.
 4. Only after these checks, run `uv run python -m agent.cli` and review the new proposals individually. Use yes only for an approved action. Read the affected product and orders independently, respecting Retry-After on 429 responses. An open order does not change physical stock.

@@ -1,0 +1,128 @@
+[
+  {
+    "dry_run": true,
+    "provider": "Gemini",
+    "model": "gemini-3.5-flash-lite",
+    "total_tokens": 1497,
+    "model_stage_ms": 6188,
+    "run_ms": 7614,
+    "recommendations": [
+      {
+        "product_id": "SKU-001",
+        "evidence_id": "CHG-003",
+        "priority": "high",
+        "action": "price",
+        "value": "99.00"
+      },
+      {
+        "product_id": "SKU-014",
+        "evidence_id": "CHG-004",
+        "priority": "high",
+        "action": "status",
+        "value": "active"
+      },
+      {
+        "product_id": "SKU-008",
+        "evidence_id": "SKU-008.supply",
+        "priority": "medium",
+        "action": "restock",
+        "value": 138
+      }
+    ],
+    "approvals_in_order": [],
+    "store_writes": [],
+    "outcomes": [
+      {
+        "product": "SKU-001",
+        "action": "price",
+        "state": "skipped",
+        "expected": "99.00",
+        "observed": null,
+        "detail": "dry run"
+      },
+      {
+        "product": "SKU-014",
+        "action": "status",
+        "state": "skipped",
+        "expected": "active",
+        "observed": null,
+        "detail": "dry run"
+      },
+      {
+        "product": "SKU-008",
+        "action": "restock",
+        "state": "skipped",
+        "expected": 138,
+        "observed": null,
+        "detail": "dry run"
+      }
+    ]
+  },
+  {
+    "dry_run": false,
+    "provider": "Gemini",
+    "model": "gemini-3.5-flash-lite",
+    "total_tokens": 1553,
+    "model_stage_ms": 4698,
+    "run_ms": 118043,
+    "recommendations": [
+      {
+        "product_id": "SKU-001",
+        "evidence_id": "CHG-003",
+        "priority": "high",
+        "action": "price",
+        "value": "99.00"
+      },
+      {
+        "product_id": "SKU-014",
+        "evidence_id": "CHG-004",
+        "priority": "high",
+        "action": "status",
+        "value": "active"
+      },
+      {
+        "product_id": "SKU-008",
+        "evidence_id": "SKU-008.supply",
+        "priority": "medium",
+        "action": "restock",
+        "value": 138
+      }
+    ],
+    "approvals_in_order": [
+      true,
+      false,
+      true
+    ],
+    "store_writes": [
+      "PATCH /products/SKU-001/price",
+      "PATCH /products/SKU-001/price",
+      "POST /restock-orders"
+    ],
+    "outcomes": [
+      {
+        "product": "SKU-001",
+        "action": "price",
+        "state": "verified",
+        "expected": "99.00",
+        "observed": "99",
+        "detail": "confirmed by product read"
+      },
+      {
+        "product": "SKU-014",
+        "action": "status",
+        "state": "declined",
+        "expected": "active",
+        "observed": null,
+        "detail": "no consent"
+      },
+      {
+        "product": "SKU-008",
+        "action": "restock",
+        "state": "verified",
+        "expected": 138,
+        "observed": 138,
+        "detail": "open order RO-003"
+      }
+    ]
+  }
+]

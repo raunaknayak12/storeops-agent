@@ -1,6 +1,6 @@
 # StoreOps Agent
 
-Investigate a revenue decline in the Express Analytics mock store, review proposed changes one at a time and verify the resulting store state. The CLI computes the evidence in Python and uses one optional OpenAI request to select and prioritize supported actions.
+Investigate a revenue decline in the Express Analytics mock store, review proposed changes one at a time and verify the resulting store state. The CLI computes the evidence in Python and uses one optional Gemini request to select and prioritize supported actions.
 
 ## Quick start
 
@@ -19,9 +19,32 @@ uv run python -m agent.cli --simulate --dry-run
 
 Remove `--dry-run` for interactive approval. **Simulation replaces the model only. Approved changes affect the running mock store.** Enter y or yes to approve one change. Return declines. Restart the store to restore seed data.
 
-For live recommendations, set `OPENAI_API_KEY` in the shell and optionally `STORE_MODEL` (default `gpt-4.1-mini`). The example environment file lists variables. The CLI does not load it automatically. Start with `uv run python -m agent.cli --dry-run`. Check the [live verification steps](docs/WALKTHROUGH.md#live-provider-check) before running interactively. Missing credentials, provider failures and unsupported recommendations leave the report available and disable writes. Live mode sends compact store evidence to OpenAI, including during a dry run.
+## Live Gemini recommendations
+
+The default model is `gemini-3.5-flash-lite`. The existing OpenAI SDK sends requests to [Google’s compatibility endpoint](https://aistudio.google.com/docs/openai). Only `GEMINI_API_KEY` supplies the credential. The CLI does not load files automatically.
+
+For no-cost testing, confirm **Free tier** and **Set up billing** on your [AI Studio project](https://aistudio.google.com/projects) and check [model eligibility](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite). Leave billing disabled. The CLI cannot enforce the project tier. Use only mock data because even a live dry run sends selected store evidence to Google. Leave `STORE_MODEL` unset for the tested default.
+
+In PowerShell 7, use a masked prompt in the second terminal. Run the first line, paste the key at the prompt, then run the remaining lines.
+
+```powershell
+$key = Read-Host "Gemini key" -AsSecureString
+try {
+    $env:GEMINI_API_KEY = [Net.NetworkCredential]::new('', $key).Password
+    uv run python -m agent.cli --dry-run
+} finally {
+    Remove-Item Env:GEMINI_API_KEY -ErrorAction SilentlyContinue
+    $key.Dispose()
+}
+```
+
+Follow the [live verification steps](docs/WALKTHROUGH.md#live-provider-check) before repeating the block without `--dry-run`. A missing key, unavailable provider or invalid proposal leaves the report available and disables writes.
 
 Use `--help` for the store URL, trace directory, date windows and inventory thresholds. The default store is http://127.0.0.1:8100. Run all tests with `uv run python -m pytest`. No separate server or key is needed for tests.
+
+## Verified live results
+
+Two live Gemini runs returned three evidence-backed recommendations each. The dry run made zero writes. In the interactive run the manager approved a price change and replenishment, and declined reactivation. Independent reads confirmed both changes. See the [verification record](docs/TESTING.md#live-gemini-verification) and [sanitized results](docs/gemini-runs.json).
 
 ## Example from a simulated-model run
 
