@@ -80,6 +80,7 @@ def verify_product(store, a, item, ambiguous, attempt):
         return Result("unknown", "update not confirmed", observed)
     if attempt:
         return Result("failed", "unchanged after retry", observed)
+    print(f"{a.product_id} price unchanged at {observed}. Rechecking before one retry.")
     store.trace.log("silent_failure", expected=a.value, observed=observed)
     return None
 

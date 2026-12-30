@@ -123,3 +123,9 @@ def test_mixed(journey):
     assert after[1][:-1] == before[1] and after[1][-1]["product_id"] == "SKU-008"
     assert [e["approved"] for e in events if e["event"] == "approval"] == [True, False, True]
     assert events[-1]["counts"]["verified"] == 2 and "declined" in out
+
+
+def test_retry_visible(journey):
+    out, events, _, _ = journey("yes\nno\nno\n")
+    assert "unchanged at 139" in out and "retry" in out
+    assert any(e["event"] == "silent_failure" for e in events)
