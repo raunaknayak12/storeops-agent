@@ -14,9 +14,11 @@ def test_budget(code, count, monkeypatch):
         calls.append(request)
         return httpx.Response(code, json={"detail": "invalid"})
 
-    with httpx.Client(base_url="http://test", transport=httpx.MockTransport(handler)) as client:
-        with pytest.raises(StoreError):
-            Store(client, Trace()).orders("X")
+    with (
+        httpx.Client(base_url="http://test", transport=httpx.MockTransport(handler)) as client,
+        pytest.raises(StoreError),
+    ):
+        Store(client, Trace()).orders("X")
     assert len(calls) == count
 
 
