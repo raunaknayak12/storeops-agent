@@ -28,20 +28,30 @@ def refresh(store, a, item):
     return (None if state == "eligible" else Result(state, reason)), orders
 
 
-def submit(store, a, reason):
+class StaleError(StoreError):
+    pass
+
+
+def submit(store, a, reason, item):
+    def recheck():
+        stop, _ = refresh(store, a, item)
+        if stop:
+            raise StaleError(stop.detail)
+
     path = f"/products/{a.product_id}/{a.action}"
     if isinstance(a, Restock):
         order = store.request(
             "/restock-orders",
             Order,
             method="POST",
+            recheck=recheck,
             body={"product_id": a.product_id, "quantity": a.value, "reason": reason},
         )
         return order.id
     contract = PriceUpdateResponse if isinstance(a, Price) else StatusUpdateResponse
     value = float(a.value) if isinstance(a, Price) else a.value
     response = store.request(
-        path, contract, method="PATCH", body={a.action: value, "reason": reason}
+        path, contract, method="PATCH", recheck=recheck, body={a.action: value, "reason": reason}
     )
     if not response.accepted:
         raise StoreError("not accepted")
@@ -94,7 +104,9 @@ def execute(store: Store, a: Action, item: Item) -> Result:
             stop, orders = refresh(store, a, item)
             if stop:
                 return stop
-            identifier = submit(store, a, reason)
+            identifier = submit(store, a, reason, item)
+        except StaleError as exc:
+            return Result("skipped", str(exc))
         except UncertainError as exc:
             store.trace.log("reconcile", detail=str(exc))
             ambiguous = True

@@ -36,10 +36,18 @@ class Store:
                 raise UncertainError("write transport error") from exc
             return None
 
-    def request(self, path, contract, *, method="GET", params=None, body=None):
+    def backoff(self, response, attempt):
+        delay = response.headers.get("Retry-After", "") if response is not None else ""
+        seconds = float(delay) if delay.isdecimal() else 0.25 * 2**attempt
+        self.trace.log("backoff", seconds=seconds)
+        self.wait(seconds)
+
+    def request(self, path, contract, *, method="GET", params=None, body=None, recheck=None):
         for attempt in range(3):
             if monotonic() >= self.deadline:
                 raise StoreError("deadline exceeded")
+            if attempt and recheck:
+                recheck()
             self.trace.log(
                 "request", method=method, path=path, params=params, body=body, attempt=attempt + 1
             )
@@ -48,8 +56,7 @@ class Store:
             self.trace.log("response", code=code)
             if code == 429 or (method == "GET" and (not code or code >= 500)):
                 if attempt < 2:
-                    delay = response.headers.get("Retry-After", "") if response is not None else ""
-                    self.wait(float(delay) if delay.isdecimal() else 0.25 * 2**attempt)
+                    self.backoff(response, attempt)
                     continue
                 raise StoreError(f"{path} exhausted retries ({code or 'transport'})")
             return self._parse(response, contract, method)

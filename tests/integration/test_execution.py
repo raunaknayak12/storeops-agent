@@ -64,3 +64,17 @@ def test_ambiguous(store, api, run_action, monkeypatch, sent):
     monkeypatch.setattr(api, "request", interrupted)
     assert run_action("restock").state == ("verified" if sent else "unknown")
     assert len(writes(store)) == 1
+
+
+def test_changed_during_rate_limit(store, api, run_action, monkeypatch):
+    api.post("/admin/faults", json={"silent_price_fail_mode": "off", "rate_limit_every": 2})
+
+    def change_during_wait(seconds):
+        if seconds:
+            api.post("/admin/faults", json={"rate_limit_every": 0})
+            api.patch("/products/SKU-001/price", json={"price": 145})
+
+    monkeypatch.setattr(store, "wait", change_during_wait)
+    result = run_action("price")
+    assert result.state == "skipped"
+    assert api.get("/products/SKU-001").json()["price"] == 145
